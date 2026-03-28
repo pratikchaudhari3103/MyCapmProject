@@ -1,0 +1,130 @@
+GET http://localhost:4004/odata/v4/CatalogService/businesspartner HTTP/1.1
+
+###
+
+GET http://localhost:4004/odata/v4/CatalogService/address/7554a050-c6ea-426d-ab17-1791fdc7dd
+
+###
+POST http://localhost:4004/odata/v4/CatalogService/businesspartner HTTP/1.1
+Content-Type: application/json
+
+{
+      "NODE_KEY": "4aad1e3b-a70a-4a26-9521-5990f3515555",
+      "BP_ROLE": 1,
+      "EMAIL_ADDRESS": "pratik@gmail.com",
+      "PHONE_NUMBER": 9234567890,
+      "FAX_NUMBER": 9876,
+      "WEB_ADDRESS": "www.ghjhgf.com",
+      "BP_ID": 1212,
+      "COMPANY_NAME": "abc"
+}
+
+###
+PUT http://localhost:4004/odata/v4/CatalogService/businesspartner/4aad1e3b-a70a-4a26-9521-5990f3515555 HTTP/1.1
+Content-Type: application/json
+
+{
+     "EMAIL_ADDRESS": "pratik1@gmail.com",
+      "PHONE_NUMBER": 91111111
+}
+
+###
+PATCH  http://localhost:4004/odata/v4/CatalogService/businesspartner/4aad1e3b-a70a-4a26-9521-5990f3515555 HTTP/1.1
+Content-Type: application/json
+
+{
+      "BP_ID": 1111,
+      "COMPANY_NAME": "xyz"
+}
+
+### 
+DELETE  http://localhost:4004/odata/v4/CatalogService/businesspartner/4aad1e3b-a70a-4a26-9521-5990f3515555 HTTP/1.1
+
+###
+POST http://localhost:4004/odata/v4/CatalogService/worker HTTP/1.1
+Content-Type:application/json 
+
+{
+      "firstName": "john",
+      "lastName": "Smith",
+      "Gender": "F",
+      "phoneNumber": "+919227453672",
+      "email": "john@gmail.com",
+      "currency": "SGD",
+      "salaryAmount": 786865 
+}
+
+###
+GET  http://localhost:4004/odata/v4/CDSViewsSrv/ItemView HTTP/1.1
+
+###
+POST  http://localhost:4004/odata/v4/CDSViewsSrv/ItemView HTTP/1.1
+Content-Type: application/json
+
+ {
+      "Vendor": "4aad1e3b-a70a-4a26-9521-5990f3516g65",
+      "ProductId": "2437b853-520c-4107-802a-dfc62e374f32",
+      "CurrencyCode": "GBP",
+      "NetAmout": 870,
+      "TaxAmount": 5,
+      "POStatus": "D"
+    },
+
+###
+
+GET http://localhost:4004/odata/v4/CatalogService/worker HTTP/1.1
+
+###
+POST http://localhost:4004/odata/v4/CatalogService/worker  HTTP/1.1
+Content-Type: application/json
+
+{
+      "firstName": "TOM",
+      "lastName": "CRUISE",
+      "Gender": "M",
+      "phoneNumber": "+918635372927",
+      "email": "tom@gmail.com",
+      "currency": "INR",
+      "salaryAmount": 181818
+}
+
+###
+POST http://localhost:4004/odata/v4/new-cql/insertWorker HTTP/1.1
+Content-Type: application/json
+
+{
+      "firstName": "rahul",
+      "lastName": "dravid",
+      "Gender": "M",
+      "email": "rahul@gmail.com",
+      "currency": "INR",
+      "salaryAmount": 12343   
+}
+###
+PUT http://localhost:4004/odata/v4/new-cql/updateWorker/b9aba8b7-fcc8-4b2c-abfc-4ae81ab417e2 HTTP/1.1
+Content-Type: application/json
+
+{
+  "firstName": "Rahul",
+  "lastName": "Sharma"
+}
+###
+DELETE http://localhost:4004/odata/v4/new-cql/deleteWorker/3bf78816-f172-4a7e-a60a-36752855f356 HTTP/1.1
+
+###
+POST http://localhost:4004/odata/v4/increment/hike  HTTP/1.1
+Content-Type: application/json
+
+{
+      "ID":"023412bd-320c-498c-ba32-dcdc44c7c13e"
+}
+###
+GET http://localhost:4004/odata/v4/highsal/getHighestSalary() HTTP/1.1
+
+### after implement xsuaa
+GET http://localhost:4004/odata/v4/CatalogService/worker HTTP/1.1
+Authorization: Basic pratik:welcome
+
+### after implement xsuaa
+GET http://localhost:4004/odata/v4/CatalogService/worker HTTP/1.1
+Authorization: Basic asthana:welcome11
